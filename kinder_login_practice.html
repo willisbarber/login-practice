@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Practice for Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Baloo 2', cursive;
+      background-color: #f0f8ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+    }
+    .login-box {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      font-size: 1.5rem;
+      padding: 10px;
+      margin: 10px 0;
+      width: 90%;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      text-align: center;
+    }
+    button {
+      font-size: 1.2rem;
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px 5px 0 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #feedback {
+      font-size: 1.2rem;
+      margin-top: 15px;
+    }
+    .show-password {
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Login Practice</h1>
+  <div class="login-box">
+    <input type="text" id="username" maxlength="6" placeholder="Student ID (6 digits)" />
+    <input type="password" id="password" maxlength="8" placeholder="Birthday (8 digits)" />
+    <div class="show-password">
+      <input type="checkbox" id="togglePassword" /> Show Password
+    </div>
+    <button onclick="checkLogin()">Try Login</button>
+    <button onclick="resetForm()">Reset</button>
+    <div id="feedback"></div>
+  </div>
+
+  <script>
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const feedback = document.getElementById("feedback");
+
+    const students = [
+      { id: "360793", birthday: "09202017", name: "Coraline" }
+    ];
+
+    document.getElementById("togglePassword").addEventListener("change", function () {
+      passwordInput.type = this.checked ? "text" : "password";
+    });
+
+    function speakMessage(msg) {
+      const utterance = new SpeechSynthesisUtterance(msg);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function checkLogin() {
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+
+      if (!/^[0-9]{6}$/.test(username)) {
+        feedback.textContent = "❌ Student ID must be 6 digits.";
+        feedback.style.color = "red";
+        return;
+      }
+
+      if (!/^[0-9]{8}$/.test(password)) {
+        feedback.textContent = "❌ Birthday must be 8 digits.";
+        feedback.style.color = "red";
+        return;
+      }
+
+      const match = students.find(s => s.id === username && s.birthday === password);
+
+      if (match) {
+        const message = `✅ Congratulations ${match.name}!`;
+        feedback.textContent = message;
+        feedback.style.color = "green";
+        speakMessage(`Congratulations ${match.name}`);
+      } else {
+        feedback.textContent = "❌ That ID and birthday don't match.";
+        feedback.style.color = "red";
+        speakMessage("Try again. That did not match.");
+      }
+    }
+
+    function resetForm() {
+      usernameInput.value = "";
+      passwordInput.value = "";
+      feedback.textContent = "";
+    }
+  </script>
+</body>
+</html>
